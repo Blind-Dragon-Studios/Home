@@ -1,7 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://blind-dragon-studios.tech/</loc><lastmod>2026-12-25</lastmod><priority>1.0</priority></url>
-  <url><loc>https://blind-dragon-studios.tech/play.html</loc><lastmod>2026-11-22</lastmod><priority>0.7</priority></url>
-  <url><loc>https://blind-dragon-studios.tech/games/cerebrum/</loc><lastmod>2026-11-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://blind-dragon-studios.tech/island-mystery/</loc><lastmod>2026-11-29</lastmod><priority>0.9</priority></url>
+  <url><loc>https://blind-dragon-studios.tech/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://blind-dragon-studios.tech/ash-bell/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://blind-dragon-studios.tech/vaultsworn/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://blind-dragon-studios.tech/island-mystery/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://blind-dragon-studios.tech/play.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://blind-dragon-studios.tech/games/cerebrum/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://blind-dragon-studios.tech/games/homing/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://blind-dragon-studios.tech/games/whispering-stalker/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://blind-dragon-studios.tech/games/motorworks/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://blind-dragon-studios.tech/games/chains-of-hera/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://blind-dragon-studios.tech/games/serpent-seas/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://blind-dragon-studios.tech/games/touchline-manager/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://blind-dragon-studios.tech/games/cerebrum-the-sequence/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://blind-dragon-studios.tech/games/halloween-haunt/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://blind-dragon-studios.tech/games/jungle-escape/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://blind-dragon-studios.tech/games/pixel-riddle-arcade/</loc><lastmod>2026-12-26</lastmod></url>
 </urlset>

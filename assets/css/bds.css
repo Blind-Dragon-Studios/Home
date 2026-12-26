@@ -1,0 +1,170 @@
+/* Blind Dragon Studios. One film, game by game. */
+@font-face{font-family:Archivo;src:url(../fonts/archivo.woff2) format("woff2");font-weight:300 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Rye;src:url(../fonts/rye.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Fell;src:url(../fonts/fell.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Fell;src:url(../fonts/fell-italic.woff2) format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:Grenze;src:url(../fonts/grenze.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:Cormorant;src:url(../fonts/cormorant.woff2) format("woff2");font-weight:400 700;font-display:swap}
+
+:root{--ink:#f3eee6;--dim:rgba(243,238,230,.72);--ground:#0c0a0b;--accent:#ff9a4a;--on-accent:#180b04;--face:Archivo,system-ui,sans-serif;--gut:clamp(20px,5vw,88px)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--ground);-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{background:var(--ground);color:var(--ink);font:400 17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-weight:inherit;text-wrap:balance;line-height:1}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:99;background:#000;padding:10px 16px}
+
+/* ---- the bar ---- */
+.bar{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:26px;padding:18px var(--gut);background:linear-gradient(rgba(6,4,5,.72),transparent);pointer-events:none}
+.bar>*{pointer-events:auto}
+.bar .home{display:flex;align-items:center;gap:11px;margin-right:auto;text-decoration:none;font-weight:700;font-stretch:112%;font-size:15px;white-space:nowrap}
+.bar .home img{width:34px;height:34px}
+.bar a:not(.home){font-size:15px;font-weight:500;text-decoration:none;padding:9px 0;border-bottom:1px solid transparent}
+.bar a:not(.home):hover{border-color:currentColor}
+
+/* ---- buttons ---- */
+.go{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;background:var(--accent);color:var(--on-accent);font:700 16px/1 Archivo,sans-serif;text-decoration:none;border:0;border-radius:2px;cursor:pointer;transition:filter .2s}
+.go:hover{filter:brightness(1.14)}
+.go:active{transform:translateY(1px)}
+.more{display:inline-flex;align-items:center;min-height:50px;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;background:none;border:0;color:inherit;font-family:inherit;font-size:16px;cursor:pointer;padding:0}
+.more:hover{text-decoration-thickness:3px}
+.acts{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:28px}
+
+/* ---- the film: each game is a pinned screen, and the next one opens over it ---- */
+.scene{position:relative;height:100svh;overflow:hidden;color:var(--ink)}
+.scene .reel,.scene .reel>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scene .reel::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,4,5,.25),transparent 30%,transparent 42%,rgba(6,4,5,.86))}
+.scene .shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.scene .shot video.on{opacity:1}
+.scene .shot>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scene .say{position:absolute;left:var(--gut);right:var(--gut);bottom:clamp(44px,8vh,96px);max-width:900px}
+.scene .say p{font-size:clamp(17px,1.5vw,21px);max-width:44ch;color:var(--ink);text-shadow:0 1px 14px rgba(0,0,0,.6)}
+.scene .line{position:absolute;left:var(--gut);right:var(--gut);bottom:clamp(44px,8vh,96px);font-family:var(--face);font-size:clamp(42px,7vw,124px);line-height:1;text-shadow:0 4px 40px rgba(0,0,0,.55)}
+.js .stage{height:var(--long,300svh)}
+.js .stage .scene{position:sticky;top:0}
+.js .stage+.stage{margin-top:-200svh}
+.js .shot{opacity:var(--o,0);will-change:opacity}
+.js .shot>*{transform:scale(var(--z,1))}
+.js .beat{opacity:var(--b,0);transform:translateY(var(--y,0));visibility:var(--v,hidden)}
+.no-js .shot:not(:first-child),.no-js .line{display:none}
+.js .stage.opens .scene{clip-path:var(--clip,circle(0 at 50% 50%))}
+.js .stage.opens .rim{position:sticky;top:0;height:100svh;margin-bottom:-100svh;background:var(--rim);clip-path:var(--clip2,circle(0 at 50% 50%))}
+
+.ashbell{--accent:#ff8f3c;--on-accent:#1a0a02;--face:Rye,serif;--long:560svh}
+.ashbell .logo{width:min(620px,82vw);height:auto;margin:0 0 18px -1.2%;filter:drop-shadow(0 6px 30px rgba(0,0,0,.6))}
+.vault{--accent:#ffd9a0;--on-accent:#2a0503;--face:Grenze,serif;--rim:#ff4a1c;--long:400svh}
+.vault h2{font:700 clamp(74px,15vw,250px)/.8 Grenze,serif;margin-bottom:22px;letter-spacing:-.02em}
+.vault .line{font-weight:600}
+.island{--accent:#ffcf7a;--on-accent:#3a1206;--face:Cormorant,serif;--rim:#ffd58a;--long:300svh}
+.island .logo{width:min(560px,80vw);height:auto;margin-bottom:14px}
+
+/* ---- the rest of the shelf ---- */
+.shelf{position:relative;z-index:2;background:var(--flood,#0c0a0b);transition:background .5s;padding:clamp(90px,14vh,170px) var(--gut)}
+.shelf h2{font-weight:800;font-stretch:120%;font-size:clamp(34px,4.6vw,72px);margin-bottom:clamp(28px,5vh,56px)}
+.shelf ul{list-style:none;padding:0;position:relative;z-index:1}
+.shelf li{border-top:1px solid rgba(255,255,255,.2)}
+.shelf li:last-child{border-bottom:1px solid rgba(255,255,255,.2)}
+.shelf li a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 24px;padding:15px 0;text-decoration:none;transition:padding .3s}
+.shelf li b{font-weight:700;font-stretch:100%;font-size:clamp(25px,3.7vw,56px);line-height:1.05}
+.shelf li span{color:var(--dim);font-size:15px}
+.shelf li img{display:none}
+.shelf .peek{position:absolute;z-index:0;right:var(--gut);top:0;width:min(46vw,780px);aspect-ratio:16/10;object-fit:cover;opacity:0;transform:translateY(calc(var(--at,0px) - 50%));transition:opacity .3s;pointer-events:none}
+@media(hover:hover) and (min-width:900px){
+ .shelf li a:hover,.shelf li a:focus-visible{padding-left:26px}
+ .shelf .peek.on{opacity:1}
+ .shelf li span{position:relative;text-shadow:0 0 12px rgba(0,0,0,.9)}
+ .shelf li b{text-shadow:0 2px 24px rgba(0,0,0,.45)}
+}
+@media(max-width:899px){
+ .shelf li a{grid-template-columns:104px minmax(0,1fr);align-items:center}
+ .shelf li img{display:block;grid-row:1/3;width:104px;aspect-ratio:4/3;object-fit:cover}
+ .shelf li b{align-self:end}.shelf li span{align-self:start}
+}
+
+/* ---- the studio ---- */
+.studio{position:relative;z-index:2;min-height:100svh;display:grid;align-items:end;overflow:hidden;background:#0c0a0b}
+.studio>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.studio::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(12,10,11,.9),rgba(12,10,11,.1) 30%,rgba(12,10,11,.92))}
+.studio>div{position:relative;z-index:1;padding:120px var(--gut) 70px}
+.studio h2{font-weight:800;font-stretch:122%;font-size:clamp(38px,6.6vw,108px);line-height:.95;max-width:12ch;margin-bottom:26px}
+.studio p{max-width:54ch;font-size:19px;color:var(--ink)}
+.studio p+p{margin-top:14px;color:var(--dim);font-size:16px}
+footer{position:relative;z-index:2;background:#0c0a0b;padding:26px var(--gut) 40px;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:14px;color:var(--dim)}
+footer span{margin-right:auto}
+
+/* ---- a game's own page ---- */
+.open{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden}
+.open>img,.open>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.open::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,4,5,.35),transparent 35%,transparent 45%,var(--ground))}
+.open>div{position:relative;z-index:1;padding:130px var(--gut) clamp(40px,7vh,80px);max-width:1100px}
+.open h1{font-family:var(--face);font-size:clamp(48px,9vw,150px);line-height:.92;margin-bottom:20px;text-shadow:0 4px 40px rgba(0,0,0,.5)}
+.open p{font-size:clamp(18px,1.6vw,22px);max-width:46ch}
+.pad{padding:clamp(70px,12vh,150px) var(--gut)}
+.pad>h2{font-family:var(--face);font-size:clamp(34px,5vw,80px);margin-bottom:24px}
+.lede{max-width:62ch;font-size:19px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(28px,5vw,80px);align-items:center}
+.two>*{min-width:0}
+.facts{list-style:none;padding:0}
+.facts li{padding:14px 0;border-top:1px solid color-mix(in srgb,var(--ink) 24%,transparent)}
+.wide{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+
+@media(max-width:640px){
+ .bar{gap:18px;padding:14px var(--gut)}
+ .bar .opt{display:none}
+ .bar .home{font-size:14px}
+ .scene .reel::after{background:linear-gradient(rgba(6,4,5,.35),transparent 30%,rgba(6,4,5,.35) 50%,rgba(6,4,5,.92))}
+}
+@media(prefers-reduced-motion:reduce){
+ .js .stage{height:100svh}.js .stage+.stage{margin-top:0}
+ .js .stage.opens .scene{clip-path:none}.js .rim,.js .line{display:none!important}
+ .js .shot{opacity:0}.js .shot:first-child{opacity:1}
+ .js .beat.say{opacity:1;visibility:visible;transform:none}
+ *{transition:none!important}
+}
+
+/* ---- The Ash Bell's page: lamp black, brass and old print ---- */
+.page-ash{--ground:#130c09;background:#130c09;font-family:Fell,Georgia,serif;font-size:20px}
+.page-ash .open::after{background:linear-gradient(rgba(6,4,5,.35),transparent 35%,transparent 40%,#130c09)}
+.page-ash .open h1{font-size:0}
+.page-ash .open p.small{font-size:16px;margin-top:16px;color:var(--dim)}
+.page-ash .pad>h2,.page-ash .two h2{font-family:Rye,serif;font-size:clamp(34px,4.6vw,72px);margin-bottom:22px}
+.page-ash .lede{font-size:clamp(20px,1.7vw,24px);line-height:1.55}
+.strip{padding-right:0;padding-left:0}
+.strip h2{padding:0 var(--gut)}
+.strip ol{list-style:none;display:flex;gap:18px;padding:0 var(--gut) 22px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--gut);scrollbar-color:#a5602d transparent}
+.strip li{flex:0 0 min(78vw,560px);scroll-snap-align:start}
+.strip img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.strip h3{font:400 27px/1.1 Rye,serif;margin:16px 0 6px}
+.strip small{display:inline-block;min-width:1.9em;padding-right:.5em;color:var(--accent);font-size:1em}
+.strip p{max-width:40ch;color:var(--dim)}
+.wanted{list-style:none;padding:0;margin-top:36px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.wanted li{position:relative;overflow:hidden;aspect-ratio:3/4;background:#000}
+.wanted img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.wanted li:hover img{transform:scale(1.05)}
+.wanted li::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,rgba(10,5,3,.9))}
+.wanted b{position:absolute;z-index:1;left:14px;right:10px;bottom:13px;font:400 clamp(17px,1.5vw,23px)/1.1 Rye,serif}
+.ring{position:relative;min-height:100svh;display:grid;place-items:end center;overflow:hidden;text-align:center}
+.ring>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ring::after{content:"";position:absolute;inset:0;background:linear-gradient(#130c09,transparent 24%,transparent 55%,#0c0a0b)}
+.ring div{position:relative;z-index:1;padding:0 var(--gut) 9vh}
+.ring p{min-height:2em;margin-top:18px;font-style:italic;font-size:24px}
+
+/* ---- Vaultsworn's page: blood sky and wheat ---- */
+.page-vault{--ground:#2a0608;background:#2a0608}
+.page-vault .two h2{font:700 clamp(46px,6.4vw,104px)/.86 Grenze,serif;margin-bottom:22px}
+.page-vault .open h1{font-weight:700;font-size:clamp(74px,15vw,250px);line-height:.8}
+
+/* ---- the smaller games ---- */
+.small .open h1{font-family:Archivo,sans-serif;font-weight:850;font-stretch:112%;font-size:clamp(40px,7vw,116px);letter-spacing:-.015em}
+.next a{font-weight:700;font-size:clamp(24px,3vw,44px);text-decoration-thickness:2px;text-underline-offset:8px}
+@media(max-width:900px){.wanted{grid-template-columns:repeat(2,1fr)}}
+.bar,.acts,footer{font-family:Archivo,system-ui,sans-serif;font-size:16px}
+@media(min-width:900px){.studio>img{left:auto;right:-14%;width:100%}.studio::after{background:linear-gradient(rgba(12,10,11,.9),transparent 30%,transparent 80%,rgba(12,10,11,.92)),linear-gradient(90deg,#0c0a0b 14%,rgba(12,10,11,.55) 40%,transparent 62%)}}
+#games,#studio,.pad{scroll-margin-top:-84px}
+.shelf h2{position:relative;z-index:1}
+.studio h2{font-size:clamp(38px,5.6vw,92px)}
+.bar{background:none}
+.bar::before{content:"";position:absolute;inset:0 0 -26px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(6,4,5,.8),transparent);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);mask-image:linear-gradient(#000 55%,transparent);-webkit-mask-image:linear-gradient(#000 55%,transparent)}
+@media(hover:hover) and (min-width:900px){.shelf ul:hover li:not(:hover) span{opacity:0}}
