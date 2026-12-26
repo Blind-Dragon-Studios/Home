@@ -3,8 +3,8 @@ import html, json
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://blind-dragon-studios.tech/"
-V = "3.0"
-ASH = "3.0.0"
+V = "3.1"
+ASH = "3.1.0"
 ITCH = "https://blind-dragon-studios.itch.io/"
 SETUP = f"https://github.com/BMKoscak/the-ash-bell/releases/download/v{ASH}/TheAshBell-{ASH}-Setup.exe"
 DISCORD = "https://discord.gg/CJMfgnqaxA"
@@ -170,18 +170,28 @@ CH = [("street", "The Ash Bell", "The chapel bell rang by itself, and the dead c
 BO = [("marshal", "The Cinder Marshal"), ("foreman", "The Foreman"), ("undertaker", "The Undertaker"), ("deacon", "The Deacon"), ("cantor", "The Cantor"),
       ("precentor", "The Precentor"), ("conductor", "The Conductor"), ("smelter", "The Smelter"), ("mayor", "The Mayor"), ("bellwright", "The Bellwright")]
 R = "I II III IV V VI VII VIII IX X".split()
+DO = [("mount", "Eli's hands on the saddle as he climbs up", "Mount up", "Hand on the horn, boot in the stirrup, and you can shoot from up there."),
+      ("bounty", "Two dead brothers walk toward the gun", "Hunt the wanted", "Six papers hang at the way station. Every one of the six fights in a way of their own."),
+      ("till", "A hand pulls open the drawer of a cash register", "Go through the drawers", "Tills, trunks, stoves and a sheriff's safe. The town is past minding."),
+      ("ladder", "Hands on the rungs of the water tower", "Climb", "Ladders, crates and the step of a moving train."),
+      ("powder", "A powder round bursts on Main Street", "Load something else", "Silver goes through two. Rock salt stops one cold. Powderheads make a mess."),
+      ("dog", "The town dog has his ears scratched", "Pet the dog", "His name is Deputy. He has seen things too.")]
 page("ash-bell/", "The Ash Bell | Free occult western shooter for Windows",
      "The Ash Bell is a free first-person occult western for Windows: ten chapters, ten bosses, two endings, a haunted train and an open desert to ride.",
      f"""<section class="open"><img src="../assets/film/street.webp?v={V}" alt="Two gunmen face each other on Main Street below the chapel" fetchpriority="high"><video data-src="../assets/film/street.mp4?v={V}" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
 <div><h1><img class="logo" src="../assets/film/ash-bell-logo.webp" alt="The Ash Bell" width="1000" height="594"></h1>
 <p>Arizona Territory, 1891. Your sister's letter came three days late, the chapel bell is ringing with nobody at the rope, and you have a Colt.</p>
-<div class="acts"><a class="go" href="{SETUP}">Download the installer</a><a class="more" href="{ITCH}the-ash-bell">Find it on itch.io</a></div><p class="small">Free. Windows, 64-bit. A 5 MB installer that fetches the rest, about 2.3 GB.</p></div></section>
+<div class="acts"><a class="go" href="{SETUP}">Download the installer</a><a class="more" href="{ITCH}the-ash-bell">Find it on itch.io</a></div><p class="small">Free. Windows, 64-bit. A 5 MB installer that fetches the rest, about 2.8 GB.</p></div></section>
 
 <section class="pad"><h2>The trailer</h2>
-<video class="wide" controls preload="none" playsinline poster="../assets/film/trailer.webp?v={V}" aria-label="The Ash Bell trailer, two minutes"><source src="../assets/video/the-ash-bell-trailer.mp4?v={V}" type="video/mp4"></video></section>
+<video class="wide" controls preload="none" playsinline poster="../assets/film/trailer.webp?v={V}" aria-label="The Ash Bell trailer, two and three quarter minutes"><source src="../assets/video/the-ash-bell-trailer.mp4?v={V}" type="video/mp4"></video></section>
 
-<section class="pad gun two"><img class="wide" src="../assets/film/colt.webp?v={V}" alt="The Colt in Eli's hand with its loading gate open" loading="lazy">
-<div><h2>One revolver</h2><p class="lede">There is no arsenal. There is a Colt Single Action Army, and you load it one round at a time through the gate while something walks toward you. Fan the hammer, parry a boss if you can read the swing, and spend cinder-silver at Wren's bench to make the gun your own.</p></div></section>
+<section class="pad gun two"><img class="wide" src="../assets/film/colt.webp?v={V}" alt="An engraved Colt with ivory grips on the gunsmith's bench" loading="lazy">
+<div><h2>One revolver</h2><p class="lede">There is no arsenal. There is a Colt Single Action Army, and you load it one round at a time through the gate while something walks toward you. At Wren's bench it comes apart: barrels, cylinders, hammers, grips, finishes, engraving, and your own name along the barrel. Some of the best parts can't be bought, only found.</p></div></section>
+
+<section class="pad strip"><h2>With your own hands</h2><ol tabindex="0" aria-label="Things to do, scroll sideways">
+{"".join(f'<li><img src="../assets/film/do_{f}.webp?v={V}" alt="{a}" loading="lazy"><h3>{n}</h3><p>{t}</p></li>' for f, a, n, t in DO)}
+</ol></section>
 
 <section class="pad strip"><h2>Ten chapters</h2><ol tabindex="0" aria-label="The ten chapters, scroll sideways">
 {"".join(f'<li><img src="../assets/film/ch_{f}.webp?v={V}" alt="" loading="lazy"><h3><small>{R[i]}</small>{n}</h3><p>{t}</p></li>' for i, (f, n, t) in enumerate(CH))}
@@ -191,9 +201,9 @@ page("ash-bell/", "The Ash Bell | Free occult western shooter for Windows",
 {"".join(f'<li><img src="../assets/film/boss_{f}.webp?v={V}" alt="{n}" loading="lazy"><b>{n}</b></li>' for f, n in BO)}
 </ul></section>
 
-<section class="pad two"><div><h2>A place to be in</h2><p class="lede">Ride across 1.6 kilometres of open desert. Walk into the saloon, the hotel, the gunsmith's and the store and talk to whoever is left. Follow the desert spirits, take the bounties, find the bell notes. Choose Story, Tense or Grim. How it ends is up to you, and nobody will tell you when you are deciding.</p>
+<section class="pad two"><div><h2>A place to be in</h2><p class="lede">Ride across 1.6 kilometres of open desert. Walk into the saloon, the hotel, the gunsmith's and the store and talk to whoever is left. Follow the desert spirits, find the bell notes. Choose Story, Tense or Grim. How it ends is up to you, and nobody will tell you when you are deciding.</p>
 <div class="acts"><a class="go" href="{SETUP}">Download the installer</a><a class="more" href="https://github.com/BMKoscak/the-ash-bell">Source on GitHub</a></div></div>
-<ul class="facts"><li>Every line voiced, with 27 pieces of music</li><li>60 frames a second on High at 1080p with an RTX 3060 Ti</li><li>Settings from Low to Ultra, with upscaling for older cards</li><li>Needs a graphics card with Vulkan or DirectX 12</li></ul></section>
+<ul class="facts"><li>Every line voiced, with 27 pieces of music</li><li>60 frames a second on High at 1080p with an RTX 3060 Ti</li><li>Settings from Low to Ultra, with upscaling for older cards</li><li>Keyboard and mouse, or a controller</li><li>Needs a graphics card with Vulkan or DirectX 12</li></ul></section>
 
 <section class="ring" id="bell"><img src="../assets/film/nave.webp?v={V}" alt="The chapel in Red Hollow, candles lit" loading="lazy"><div><button class="go" id="ring" type="button" data-toll="../assets/film/toll.mp3">Ring the bell</button><p id="rung" role="status"></p></div></section>""",
      "assets/film/street.jpg", cls="ashbell page-ash", up="../",
@@ -228,4 +238,4 @@ for i, g in enumerate(GAMES):
 
 # ------------------------------------------------------------------ sitemap
 urls = ["", "ash-bell/", "vaultsworn/", "island-mystery/", "play.html", "games/cerebrum/"] + [f'games/{g["id"]}/' for g in GAMES]
-(ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>2026-12-26</lastmod></url>\n" for u in urls) + "</urlset>\n", encoding="utf8", newline="\n")
+(ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>2026-12-27</lastmod></url>\n" for u in urls) + "</urlset>\n", encoding="utf8", newline="\n")
