@@ -3,14 +3,15 @@ import html, json
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://blind-dragon-studios.tech/"
-V = "3.1"
+V = "4"
 ASH = "3.1.0"
 ITCH = "https://blind-dragon-studios.itch.io/"
 SETUP = f"https://github.com/BMKoscak/the-ash-bell/releases/download/v{ASH}/TheAshBell-{ASH}-Setup.exe"
 DISCORD = "https://discord.gg/CJMfgnqaxA"
 
 
-def page(path, title, desc, body, image, cls="", up="", ld=None, preload=""):
+def page(path, title, desc, body, image, cls="", up="", ld=None, preload="", flood=""):
+    style = f' style="--flood:{flood}"' if flood else ""
     url = SITE + path
     out = f"""<!DOCTYPE html>
 <html lang="en" class="no-js">
@@ -20,7 +21,7 @@ def page(path, title, desc, body, image, cls="", up="", ld=None, preload=""):
 <title>{title}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#0c0a0b">
+<meta name="theme-color" content="#0a1011">
 <link rel="icon" type="image/png" href="{up}assets/img/favicon-64.png">
 <link rel="apple-touch-icon" href="{up}assets/img/icon-256.png">
 <meta property="og:type" content="website">
@@ -30,13 +31,13 @@ def page(path, title, desc, body, image, cls="", up="", ld=None, preload=""):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}{image}">
 <meta name="twitter:card" content="summary_large_image">
-{preload}<link rel="preload" as="font" type="font/woff2" href="{up}assets/fonts/archivo.woff2" crossorigin>
+{preload}<link rel="preload" as="font" type="font/woff2" href="{up}assets/fonts/cinzel.woff2" crossorigin>
 <link rel="stylesheet" href="{up}assets/css/bds.css?v={V}">
 <script>document.documentElement.className='js'</script>
 <script defer src="{up}assets/js/bds.js?v={V}"></script>
 {'<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>' if ld else ''}
 </head>
-<body class="{cls}">
+<body class="{cls}"{style}>
 <a class="skip" href="#main">Skip to the games</a>
 <header class="bar">
 <a class="home" href="{up or './'}"><img src="{up}assets/img/icon-256.png" alt="" width="34" height="34">Blind Dragon Studios</a>
@@ -56,10 +57,17 @@ def page(path, title, desc, body, image, cls="", up="", ld=None, preload=""):
     print(f.relative_to(ROOT))
 
 
-def shot(poster, clip="", alt="", first=False, up=""):
-    lazy = 'fetchpriority="high"' if first else 'loading="lazy" decoding="async"'
-    v = f'<video data-src="{up}assets/film/{clip}.mp4?v={V}" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>' if clip else ""
-    return f'<div class="shot"><img src="{up}{poster}?v={V}" alt="{alt}" {lazy}>{v}</div>'
+def film(up, file, poster, name, time, cc=""):
+    c = f' data-cc="{up}assets/video/{cc}.vtt?v={V}"' if cc else ""
+    return f'<a class="film" id="{"making-of" if cc else "trailer"}" href="{up}assets/video/{file}.mp4?v=3.1" data-name="{name}"{c}><img src="{up}assets/film/{poster}.webp?v={V}" alt="" loading="lazy" decoding="async"><span><i></i><b>{name}<small>{time}</small></b></span></a>'
+
+
+def films(up):
+    return ('<div class="films">' + film(up, "the-ash-bell-trailer", "trailer", "The trailer", "2:45") + film(up, "the-making-of-the-ash-bell", "making-of", "How it was made", "5:49", "the-making-of-the-ash-bell") + "</div>")
+
+
+def cards(games, up, cls=""):
+    return f'<ul class="cards {cls}">' + "".join(f'<li><a href="{up}games/{g["id"]}/"><img src="{up}{g["img"]}" alt="" loading="lazy" decoding="async"><span><b>{g["name"]}</b>{g["kind"]}</span></a></li>' for g in games) + "</ul>"
 
 
 # ------------------------------------------------------------------ the smaller games: a line on the shelf and a page each
@@ -70,17 +78,17 @@ GAMES = [
          text="October 1996. June Calloway is nineteen when a padded envelope arrives with her estranged brother's voice on a cassette and a pencil map of the highway. She follows six more tapes from Harrow's Ford, Ohio to rain-soaked Port Calder. Every detour costs time, and time decides how much of a goodbye she gets.",
          facts=["Seven tapes and six memory fragments", "Timed dialogue where saying nothing is an answer", "Driving through fog and storm", "Four endings", "The free early build runs 30 to 40 minutes"],
          go=("Get it on itch.io", ITCH + "homing"), more=("Tell us which ending you got", DISCORD)),
-    dict(id="whispering-stalker", name="The Whispering Stalker of Oakhaven", kind="Stealth horror, Windows demo", flood="#10233a", accent="#ffa24d", img=G + "night-stalker.webp", img2=G + "night-stalker-porch.webp",
+    dict(id="whispering-stalker", name="The Whispering Stalker of Oakhaven", kind="Stealth horror, Windows demo", flood="#10233a", accent="#ffa24d", img=G + "night-stalker-clean.webp", img2=G + "night-stalker-porch.webp",
          line="October 31st. Timmy never came home.",
          text="Patient 1031 is out of Northridge Asylum and your little brother went trick-or-treating down Elm Street. Take a flashlight and a handful of candy through the suburb, the forest and the cemetery. You can't fight the Stalker. You can hide, distract and blind him, and he learns how you play.",
          facts=["First-person stealth", "A suburb, a forest and a cemetery", "A hunter that adapts to your habits", "54 MB, nothing to install"],
          go=("Download the demo", "https://github.com/BMKoscak/Halloween-Night-Stalker/releases/latest"), more=("Controls and details", "https://github.com/BMKoscak/Halloween-Night-Stalker")),
-    dict(id="motorworks", name="Motorworks: Halloween Edition", kind="Car factory and open town, browser", flood="#46121c", accent="#ff8a5c", img=G + "motorworks.webp", img2=G + "motorworks-cinema.webp",
+    dict(id="motorworks", name="Motorworks: Halloween Edition", kind="Car factory and open town, browser", flood="#46121c", accent="#ff8a5c", img=G + "motorworks-clean.webp", img2=G + "motorworks-cinema.webp",
          line="Build it on the line. Drive it through the fog.",
          text="Stamp the panels, fit the powertrain and paint your car on a working assembly line. Then take it out into a foggy little town with a drive-in, a drag strip, police with nothing better to do, and a phantom hearse.",
          facts=["Station-by-station car building", "An open town, day and night", "Voiced characters", "Plenty of secrets"],
          go=("Play in your browser", "https://thebenn.me/motorworks-halloween/"), more=("Source", "https://github.com/BMKoscak/motorworks-halloween")),
-    dict(id="chains-of-hera", name="Chains of Hera", kind="Action adventure, browser", flood="#12406b", accent="#ffe08a", img=G + "chains-of-hera.webp", img2=G + "chains-of-hera-olympus.webp",
+    dict(id="chains-of-hera", name="Chains of Hera", kind="Action adventure, browser", flood="#12406b", accent="#ffe08a", img=G + "chains-of-hera-clean.webp", img2=G + "chains-of-hera-olympus.webp",
          line="The Labours of Heracles, as 1998 would have made them.",
          text="Fight the Nemean Lion, the Hydra and the Minotaur across six chapters, from burning Thebes through the Labyrinth and the Underworld to the top of Olympus, and break Zeus out of his chains.",
          facts=["Six chapters, three great bosses", "A true late-90s low-poly look", "Voiced dialogue", "Widescreen if you want it"],
@@ -118,46 +126,34 @@ GAMES = [
 ]
 
 # ------------------------------------------------------------------ home
-rows = "\n".join(f'<li><a href="games/{g["id"]}/" data-flood="{g["flood"]}"><b>{g["name"]}</b><span>{g["kind"]}</span><img src="{g["img"]}" alt="" loading="lazy" decoding="async"></a></li>' for g in GAMES)
 page("", "Blind Dragon Studios | The Ash Bell, Vaultsworn, Island Mystery",
      "An independent game studio from Slovenia. Play The Ash Bell, a free occult western for Windows, Vaultsworn, Island Mystery and ten smaller games.",
      f"""<h1 class="skip">Blind Dragon Studios</h1>
-<section class="stage ashbell" id="the-ash-bell"><div class="scene">
-<div class="reel">{shot("assets/film/ride.webp", "ride", "A rider heads for the lights of Red Hollow at sunset", True)}{shot("assets/film/tower.webp", "tower")}{shot("assets/film/dead.webp", "dead")}{shot("assets/film/duel.webp", "duel")}</div>
-<div class="say beat"><h2><img class="logo" src="assets/film/ash-bell-logo.webp" alt="The Ash Bell" width="1000" height="594"></h2>
+<section class="open" id="the-ash-bell"><img src="assets/film/opening.webp?v={V}" alt="A rider on a painted horse rears up in the desert at dusk" fetchpriority="high"><video data-src="assets/film/opening.mp4?v={V}" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+<button class="hush" type="button">Pause the film</button>
+<div class="lead"><div><h2><img class="logo" src="assets/film/ash-bell-logo.webp" alt="The Ash Bell" width="1000" height="594"></h2>
 <p>A free occult western for Windows. Ten chapters, ten bosses, two endings and one revolver.</p>
-<div class="acts"><a class="go" href="{ITCH}the-ash-bell">Play it free</a><a class="more" href="ash-bell/">Watch the trailer</a></div></div>
-<p class="line beat">The bell rang by itself.</p>
-<p class="line beat">The dead got up to listen.</p>
-<p class="line beat">You have six rounds.</p>
-</div></section>
+<div class="acts"><a class="go" href="{ITCH}the-ash-bell">Play it free</a><a class="more" href="ash-bell/">See the game</a></div></div>
+{films("")}</div></section>
 
-<section class="stage vault opens" id="vaultsworn" data-open="slash"><div class="rim"></div><div class="scene">
-<div class="reel">{shot(G + "vaultsworn-hero.webp", "", "The Slayer before the burning Vault gate")}{shot(G + "vaultsworn-wheat.webp")}</div>
-<div class="say beat"><h2>Vaultsworn</h2><p>Nine seals and one blade. Action you can play with a single hand.</p>
-<div class="acts"><a class="go" href="https://github.com/Blind-Dragon-Studios/Vaultsworn/releases/latest">Download for Windows</a><a class="more" href="vaultsworn/">See the game</a></div></div>
-<p class="line beat">For a hundred winters the Vault held.</p>
-</div></section>
+<section class="pair" aria-label="More of our bigger games">
+<article id="vaultsworn"><img src="{G}vaultsworn-wheat.webp" alt="The Slayer in a field of golden wheat under a red sky" loading="lazy"><div><h2>Vaultsworn</h2><p>Nine seals and one blade. Action you can play with a single hand.</p>
+<div class="acts"><a class="go" href="vaultsworn/">See the game</a><a class="more" href="https://github.com/Blind-Dragon-Studios/Vaultsworn/releases/latest">Download for Windows</a></div></div></article>
+<article id="island-mystery"><img src="{G}island-mystery-dusk.webp" alt="Port Montego beneath the island volcano" loading="lazy"><div><h2>Island Mystery</h2><p>Four murders on one Caribbean island, and nobody is telling you all of it.</p>
+<div class="acts"><a class="go" href="island-mystery/">Meet the suspects</a><a class="more" href="{ITCH}island-mystery">Get it on itch.io</a></div></div></article>
+</section>
 
-<section class="stage island opens" id="island-mystery" data-open="round"><div class="rim"></div><div class="scene">
-<div class="reel"><div class="shot"><img src="island-mystery/img/hero.webp" alt="Port Montego beneath the island volcano" loading="lazy"><video data-src="island-mystery/video/hero_loop.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div></div>
-<div class="say beat"><h2><img class="logo" src="island-mystery/img/logo.png" alt="Island Mystery" width="1200" height="450" loading="lazy"></h2><p>Four murders on one Caribbean island, and nobody is telling you all of it.</p>
-<div class="acts"><a class="go" href="{ITCH}island-mystery">Get it on itch.io</a><a class="more" href="island-mystery/">Meet the suspects</a></div></div>
-</div></section>
-
-<section class="shelf" id="games"><h2>Ten smaller ones</h2><img class="peek" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
-<ul>
-{rows}
-</ul></section>
+<section class="pad" id="games"><h2>Ten more games</h2>
+{cards(GAMES, "", "mosaic")}</section>
 
 <section class="studio" id="studio"><img src="{G}bds-emblem.webp" alt="The studio emblem, a dragon coiled in a stone ring" loading="lazy"><div>
 <h2>Small studio, big atmosphere</h2>
-<p>Blind Dragon Studios is an independent studio in Slovenia, founded by The Benn. We would sooner unsettle you with a quiet porch than a loud noise, and we share most of what we build.</p>
+<p class="lede">Blind Dragon Studios is an independent studio in Slovenia, founded by The Benn. We would sooner unsettle you with a quiet porch than a loud noise, and we share most of what we build.</p>
 <p>The next studio update goes out on Discord on <span id="next">the 5th</span>.</p>
 <div class="acts"><a class="go" href="{DISCORD}">Join the Discord</a><a class="more" href="{ITCH}">Follow on itch.io</a></div>
 </div></section>""",
      "assets/film/street.jpg", cls="home-page",
-     preload=f'<link rel="preload" as="image" href="assets/film/ride.webp?v={V}">\n',
+     preload=f'<link rel="preload" as="image" href="assets/film/opening.webp?v={V}">\n',
      ld={"@context": "https://schema.org", "@type": "Organization", "name": "Blind Dragon Studios", "alternateName": "BDS", "url": SITE, "logo": SITE + "assets/img/icon-256.png",
          "founder": {"@type": "Person", "name": "The Benn", "url": "https://thebenn.me/"}, "sameAs": [ITCH, "https://github.com/Blind-Dragon-Studios", DISCORD]})
 
@@ -181,34 +177,30 @@ page("ash-bell/", "The Ash Bell | Free occult western shooter for Windows",
      f"""<section class="open"><img src="../assets/film/street.webp?v={V}" alt="Two gunmen face each other on Main Street below the chapel" fetchpriority="high"><video data-src="../assets/film/street.mp4?v={V}" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
 <div><h1><img class="logo" src="../assets/film/ash-bell-logo.webp" alt="The Ash Bell" width="1000" height="594"></h1>
 <p>Arizona Territory, 1891. Your sister's letter came three days late, the chapel bell is ringing with nobody at the rope, and you have a Colt.</p>
-<div class="acts"><a class="go" href="{SETUP}">Download the installer</a><a class="more" href="{ITCH}the-ash-bell">Find it on itch.io</a></div><p class="small">Free. Windows, 64-bit. A 5 MB installer that fetches the rest, about 2.8 GB.</p></div></section>
+<div class="acts"><a class="go" href="{SETUP}">Download the installer</a><a class="more" href="{ITCH}the-ash-bell">Find it on itch.io</a></div><p class="small-print">Free. Windows, 64-bit. A 5 MB installer that fetches the rest, about 2.8 GB.</p></div></section>
 
-<section class="pad"><h2>The trailer</h2>
-<video class="wide" controls preload="none" playsinline poster="../assets/film/trailer.webp?v={V}" aria-label="The Ash Bell trailer, two and three quarter minutes"><source src="../assets/video/the-ash-bell-trailer.mp4?v={V}" type="video/mp4"></video></section>
+<section class="pad" id="watch"><h2>Watch</h2>
+{films("../")}</section>
 
-<section class="pad" id="making-of"><h2>How it was made</h2><p class="lede">Fifteen days, one person playing, and Claude writing the code. The six-minute story, with what went wrong and what every tool cost.</p>
-<video class="wide" controls preload="none" playsinline poster="../assets/film/making-of.webp?v={V}" aria-label="The making of The Ash Bell, six minutes"><source src="../assets/video/the-making-of-the-ash-bell.mp4?v={V}" type="video/mp4"><track kind="captions" src="../assets/video/the-making-of-the-ash-bell.vtt?v={V}" srclang="en" label="English"></video></section>
-
-<section class="pad gun two"><img class="wide" src="../assets/film/colt.webp?v={V}" alt="An engraved Colt with ivory grips on the gunsmith's bench" loading="lazy">
+<section class="colt"><img src="../assets/film/colt.webp?v={V}" alt="An engraved Colt with ivory grips on the gunsmith's bench" loading="lazy">
 <div><h2>One revolver</h2><p class="lede">There is no arsenal. There is a Colt Single Action Army, and you load it one round at a time through the gate while something walks toward you. At Wren's bench it comes apart: barrels, cylinders, hammers, grips, finishes, engraving, and your own name along the barrel. Some of the best parts can't be bought, only found.</p></div></section>
 
-<section class="pad strip"><h2>With your own hands</h2><ol tabindex="0" aria-label="Things to do, scroll sideways">
-{"".join(f'<li><img src="../assets/film/do_{f}.webp?v={V}" alt="{a}" loading="lazy"><h3>{n}</h3><p>{t}</p></li>' for f, a, n, t in DO)}
+<section class="pad"><h2>Ten chapters</h2><ol class="chapters">
+{"".join(f'<li><h3><button type="button"><small>{R[i]}</small>{n}</button></h3><p>{t}</p><img src="../assets/film/ch_{f}.webp?v={V}" alt="" loading="lazy"></li>' for i, (f, n, t) in enumerate(CH))}
 </ol></section>
 
-<section class="pad strip"><h2>Ten chapters</h2><ol tabindex="0" aria-label="The ten chapters, scroll sideways">
-{"".join(f'<li><img src="../assets/film/ch_{f}.webp?v={V}" alt="" loading="lazy"><h3><small>{R[i]}</small>{n}</h3><p>{t}</p></li>' for i, (f, n, t) in enumerate(CH))}
-</ol></section>
-
-<section class="pad"><h2>Ten bosses</h2><p class="lede">Each one fights in three stages, and there is less of the man in every one of them.</p><ul class="wanted">
-{"".join(f'<li><img src="../assets/film/boss_{f}.webp?v={V}" alt="{n}" loading="lazy"><b>{n}</b></li>' for f, n in BO)}
+<section class="pad"><h2>Ten bosses</h2><p class="lede">Each one fights in three stages, and there is less of the man in every one of them.</p><ul class="bosses">
+{"".join(f'<li><img src="../assets/film/boss_{f}.webp?v={V}" alt="" loading="lazy"><b>{n}</b></li>' for f, n in BO)}
 </ul></section>
 
-<section class="pad two"><div><h2>A place to be in</h2><p class="lede">Ride across 1.6 kilometres of open desert. Walk into the saloon, the hotel, the gunsmith's and the store and talk to whoever is left. Follow the desert spirits, find the bell notes. Choose Story, Tense or Grim. How it ends is up to you, and nobody will tell you when you are deciding.</p>
-<div class="acts"><a class="go" href="{SETUP}">Download the installer</a><a class="more" href="https://github.com/BMKoscak/the-ash-bell">Source on GitHub</a></div></div>
-<ul class="facts"><li>Every line voiced, with 27 pieces of music</li><li>60 frames a second on High at 1080p with an RTX 3060 Ti</li><li>Settings from Low to Ultra, with upscaling for older cards</li><li>Keyboard and mouse, or a controller</li><li>Needs a graphics card with Vulkan or DirectX 12</li></ul></section>
+<section class="pad"><h2>With your own hands</h2><ul class="hands">
+{"".join(f'<li><img src="../assets/film/do_{f}.webp?v={V}" alt="{a}" loading="lazy"><h3>{n}</h3><p>{t}</p></li>' for f, a, n, t in DO)}
+</ul></section>
 
-<section class="ring" id="bell"><img src="../assets/film/nave.webp?v={V}" alt="The chapel in Red Hollow, candles lit" loading="lazy"><div><button class="go" id="ring" type="button" data-toll="../assets/film/toll.mp3">Ring the bell</button><p id="rung" role="status"></p></div></section>""",
+<section class="ring" id="bell"><img src="../assets/film/nave.webp?v={V}" alt="The chapel in Red Hollow, candles lit" loading="lazy"><div>
+<div><h2>A place to be in</h2><p class="lede">Ride across 1.6 kilometres of open desert. Walk into the saloon, the hotel, the gunsmith's and the store and talk to whoever is left. Follow the desert spirits, find the bell notes. Choose Story, Tense or Grim. How it ends is up to you, and nobody will tell you when you are deciding.</p>
+<div class="acts"><a class="go" href="{SETUP}">Download the installer</a><button class="more" id="ring" type="button" data-toll="../assets/film/toll.mp3">Ring the bell</button><a class="more" href="https://github.com/BMKoscak/the-ash-bell">Source on GitHub</a></div><p id="rung" role="status"></p></div>
+<ul class="facts"><li>Every line voiced, with 27 pieces of music</li><li>60 frames a second on High at 1080p with an RTX 3060 Ti</li><li>Settings from Low to Ultra, with upscaling for older cards</li><li>Keyboard and mouse, or a controller</li><li>Needs a graphics card with Vulkan or DirectX 12</li></ul></div></section>""",
      "assets/film/street.jpg", cls="ashbell page-ash", up="../",
      preload=f'<link rel="preload" as="image" href="../assets/film/street.webp?v={V}">\n',
      ld={"@context": "https://schema.org", "@type": "VideoGame", "name": "The Ash Bell", "url": SITE + "ash-bell/", "image": SITE + "assets/film/street.jpg",
@@ -227,16 +219,15 @@ page("vaultsworn/", "Vaultsworn | One-handed demon-slaying action for Windows", 
 
 # ------------------------------------------------------------------ the smaller ones
 for i, g in enumerate(GAMES):
-    nxt = GAMES[(i + 1) % len(GAMES)]
+    more_games = [GAMES[(i + k) % len(GAMES)] for k in range(1, 5)]
     more = f'<a class="more" href="{g["more"][1]}">{g["more"][0]}</a>' if "more" in g else ""
     pic = f'<img class="wide" src="../../{g["img2"]}" alt="" loading="lazy">' if "img2" in g else ""
     page(f'games/{g["id"]}/', f'{g["name"]} | Blind Dragon Studios', f'{g["line"]} {g["kind"]}.',
-         f"""<div style="--ground:{g["flood"]};--accent:{g["accent"]};--on-accent:#160a04;background:{g["flood"]}">
-<section class="open"><img src="../../{g["img"]}" alt="{g["name"]}" fetchpriority="high"><div><h1>{g["name"]}</h1><p>{g["line"]}</p>
+         f"""<section class="open"><img src="../../{g["img"]}" alt="{g["name"]}" fetchpriority="high"><div><h1>{g["name"]}</h1><p>{g["line"]}</p>
 <div class="acts"><a class="go" href="{g["go"][1]}">{g["go"][0]}</a>{more}</div></div></section>
 <section class="pad two"><div><p class="lede">{g["text"]}</p><ul class="facts" style="margin-top:28px">{"".join(f"<li>{f}</li>" for f in g["facts"])}</ul></div>{pic}</section>
-<section class="pad next"><a href="../{nxt["id"]}/">Next: {nxt["name"]}</a></section></div>""",
-         g["img"], cls="small", up="../../",
+<section class="pad"><h2>More games</h2>{cards(more_games, "../../")}</section>""",
+         g["img"], cls="small", up="../../", flood=g["flood"],
          ld={"@context": "https://schema.org", "@type": "VideoGame", "name": g["name"], "url": f'{SITE}games/{g["id"]}/', "image": SITE + g["img"], "description": g["text"], "author": {"@type": "Organization", "name": "Blind Dragon Studios", "url": SITE}})
 
 # ------------------------------------------------------------------ sitemap
