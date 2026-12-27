@@ -186,6 +186,9 @@ page("ash-bell/", "The Ash Bell | Free occult western shooter for Windows",
 <section class="pad"><h2>The trailer</h2>
 <video class="wide" controls preload="none" playsinline poster="../assets/film/trailer.webp?v={V}" aria-label="The Ash Bell trailer, two and three quarter minutes"><source src="../assets/video/the-ash-bell-trailer.mp4?v={V}" type="video/mp4"></video></section>
 
+<section class="pad" id="making-of"><h2>How it was made</h2><p class="lede">Fifteen days, one person playing, and Claude writing the code. The six-minute story, with what went wrong and what every tool cost.</p>
+<video class="wide" controls preload="none" playsinline poster="../assets/film/making-of.webp?v={V}" aria-label="The making of The Ash Bell, six minutes"><source src="../assets/video/the-making-of-the-ash-bell.mp4?v={V}" type="video/mp4"><track kind="captions" src="../assets/video/the-making-of-the-ash-bell.vtt?v={V}" srclang="en" label="English"></video></section>
+
 <section class="pad gun two"><img class="wide" src="../assets/film/colt.webp?v={V}" alt="An engraved Colt with ivory grips on the gunsmith's bench" loading="lazy">
 <div><h2>One revolver</h2><p class="lede">There is no arsenal. There is a Colt Single Action Army, and you load it one round at a time through the gate while something walks toward you. At Wren's bench it comes apart: barrels, cylinders, hammers, grips, finishes, engraving, and your own name along the barrel. Some of the best parts can't be bought, only found.</p></div></section>
 

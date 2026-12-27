@@ -1,0 +1,226 @@
+WEBVTT
+
+00:02.200 --> 00:08.169
+This is The Ash Bell, a first-person western about a town, a bell, and the dead
+
+00:08.199 --> 00:12.079
+who answer it. Two weeks ago, it looked like this.
+
+00:13.666 --> 00:19.276
+On the 13th of December, it had one street, a flat grey sky, and a gun made out
+
+00:19.306 --> 00:23.346
+of boxes. The first message about it was... blunt.
+
+00:28.500 --> 00:30.439
+So, that became the way of working.
+
+00:30.759 --> 00:34.680
+One person played the game and said exactly what was wrong with it.
+
+00:34.939 --> 00:39.780
+Claude wrote the code, built models in Blender, ran the game, looked at the pictures,
+
+00:39.960 --> 00:43.340
+and tried again. Play, complain, fix.
+
+00:43.799 --> 00:44.460
+Play again.
+
+00:45.766 --> 00:50.716
+By that first night, the gun was a real revolver, and the town had learned to
+
+00:50.746 --> 00:55.976
+burn. Within a week, there was a mine, a horse, and an open desert to ride him
+
+00:56.006 --> 01:00.766
+across. Then, a buried town, and a choir that sings to the dead.
+
+01:01.799 --> 01:07.379
+Christmas brought snow and a haunted train called Number Nine. On Christmas Day,
+
+01:07.439 --> 01:09.719
+the story got its last three chapters.
+
+01:10.200 --> 01:12.920
+A day later, a chapel you could walk inside.
+
+01:13.319 --> 01:18.899
+And then, version 3.1, a revolver you build yourself, piece by piece.
+
+01:20.200 --> 01:21.880
+It did not go smoothly.
+
+01:22.400 --> 01:27.440
+Enemies floated. Quest items sat behind a hotel where nobody could reach them.
+
+01:27.659 --> 01:33.240
+A team of AI agents was hired and then let go because one working alone was faster.
+
+01:33.500 --> 01:38.420
+And on the very last night, it turned out one kind of bullet had never hurt anybody.
+
+01:39.800 --> 01:45.160
+Claude had help. ElevenLabs gave the dead their voices, and most of the music.
+
+01:45.700 --> 01:47.680
+Chrome ran the store page and the downloads.
+
+01:48.180 --> 01:49.480
+Blender shaped the models.
+
+01:49.800 --> 01:52.000
+The Godot engine held it all together.
+
+01:52.280 --> 01:57.600
+And people who share their work freely gave us rocks, skies, and faces to start from.
+
+01:59.833 --> 02:03.233
+Take Blender, Claude never touched a mouse in it.
+
+02:03.333 --> 02:09.383
+It wrote 32 Python scripts, 13,000 lines that say where every plank and every
+
+02:09.413 --> 02:15.713
+rivet goes. Run one with no window open, and it builds Number Nine, boiler, wheels,
+
+02:16.053 --> 02:16.693
+brass and all.
+
+02:18.700 --> 02:22.740
+The revolver began as a Colt that somebody had modelled and shared.
+
+02:23.100 --> 02:27.259
+A script took it apart and put every pivot where the real pin would be.
+
+02:27.480 --> 02:31.319
+That's why the hammer cocks, the gate opens, and the cylinder turns.
+
+02:31.700 --> 02:34.759
+Then it built 31 new parts to fit to it.
+
+02:36.166 --> 02:41.486
+The dog arrived with a skeleton made for film, 330 bones.
+
+02:41.986 --> 02:47.876
+A script folded them down to 34 and wrote every step, every bark, and every wag
+
+02:47.906 --> 02:49.846
+of the tail as numbers.
+
+02:51.500 --> 02:55.140
+Almost 400 separate pieces came out of those scripts.
+
+02:55.660 --> 02:57.180
+Blender itself is free.
+
+02:57.500 --> 03:00.980
+The time Claude spent working with it was worth about $54.
+
+03:03.166 --> 03:05.066
+ElevenLabs runs on a meter.
+
+03:05.686 --> 03:08.686
+Claude writes the line, picks a voice, and sends it off.
+
+03:09.266 --> 03:16.066
+THE FOX: You walk loud for a man hunting ghosts. Sit. The tree remembers... and so do I.
+
+03:16.766 --> 03:19.426
+A line like that costs about one cent.
+
+03:19.826 --> 03:21.946
+A gunshot, a tenth of a cent.
+
+03:22.286 --> 03:25.146
+A whole piece of music, about 15.
+
+03:27.166 --> 03:31.586
+Since Christmas Eve, the meter has counted 51,000 credits.
+
+03:32.026 --> 03:35.426
+At the plan's own rate, that is $9.29.
+
+03:37.900 --> 03:41.819
+Chrome, GitHub, and the itch page cost nothing to use.
+
+03:42.120 --> 03:46.199
+But every click has to be looked at, and looking costs tokens.
+
+03:46.640 --> 03:49.219
+Chrome alone took $35 worth.
+
+03:49.700 --> 03:52.479
+Google Flow painted textures and story pictures.
+
+03:52.780 --> 03:57.969
+It also made 14 movie clips, which were thrown away, because the game should play
+
+03:58.000 --> 03:58.919
+its own scenes.
+
+04:00.866 --> 04:03.046
+Most of the effort never shows.
+
+04:03.786 --> 04:08.256
+Claude started the game again and again, with the sound off, took pictures of
+
+04:08.286 --> 04:09.626
+it, and looked at them.
+
+04:10.046 --> 04:12.816
+93 dollars went on running and checking the game.
+
+04:12.846 --> 04:15.846
+About 340 went on the code.
+
+04:18.900 --> 04:20.480
+Here is what came out of it.
+
+04:20.900 --> 04:29.740
+10 chapters, 10 bosses, 2 endings, 494 voice files, and 42,000 lines of code.
+
+04:31.466 --> 04:35.766
+And here is what went into it, 1.3 billion tokens.
+
+04:36.186 --> 04:41.566
+Almost all of that is Claude re-reading its own conversation, step after step.
+
+04:41.746 --> 04:44.626
+What it actually wrote was 5.8 million.
+
+04:44.986 --> 04:50.676
+The conversation outgrew its memory 104 times, and each time it wrote itself a
+
+04:50.706 --> 04:52.126
+summary and carried on.
+
+04:53.799 --> 04:55.319
+So what would that cost?
+
+04:55.779 --> 05:02.699
+At the public API prices, about $659. Without caching, which makes re-reading cheap,
+
+05:02.919 --> 05:07.559
+the same work would have been more than $5,000. This game was made on a subscription,
+
+05:07.819 --> 05:09.519
+so nobody paid that bill.
+
+05:09.759 --> 05:11.239
+But that's the size of it.
+
+05:17.833 --> 05:19.353
+Put it all on one bill.
+
+05:19.753 --> 05:25.513
+The outside services come to about $13. The thinking comes to $659.
+
+05:32.466 --> 05:39.616
+15 days, 18 versions, one revolver, and one person who kept saying, it's not good
+
+05:39.646 --> 05:41.686
+enough yet. The Ash Bell.
+
+05:42.046 --> 05:42.846
+Go and ring it.
