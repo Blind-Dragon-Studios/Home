@@ -136,6 +136,10 @@ page("", "Blind Dragon Studios | The Ash Bell, Vaultsworn, Island Mystery",
 <div class="acts"><a class="go" href="{ITCH}the-ash-bell">Play it free</a><a class="more" href="ash-bell/">See the game</a></div></div>
 {films("")}</div></section>
 
+<section class="colt" id="bleedwood"><img style="object-position:54% 50%" src="{G}bleedwood-door.webp" alt="A lit doorway stands on a wet forest road, with an antlered figure in front of it" loading="lazy"><div>
+<h2>Bleedwood</h2><p class="lede">Announcing our next game: first-person co-op horror for one to four players. The way back is through.</p>
+<div class="acts"><a class="go" href="bleedwood/">See the announcement</a><a class="more" href="{DISCORD}">Follow it on Discord</a></div></div></section>
+
 <section class="pair" aria-label="More of our bigger games">
 <article id="vaultsworn"><img src="{G}vaultsworn-wheat.webp" alt="The Slayer in a field of golden wheat under a red sky" loading="lazy"><div><h2>Vaultsworn</h2><p>Nine seals and one blade. Action you can play with a single hand.</p>
 <div class="acts"><a class="go" href="vaultsworn/">See the game</a><a class="more" href="https://github.com/Blind-Dragon-Studios/Vaultsworn/releases/latest">Download for Windows</a></div></div></article>
@@ -208,6 +212,21 @@ page("ash-bell/", "The Ash Bell | Free occult western shooter for Windows",
          "softwareVersion": ASH, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Organization", "name": "Blind Dragon Studios", "url": SITE},
          "sameAs": [ITCH + "the-ash-bell", "https://github.com/BMKoscak/the-ash-bell"]})
 
+# ------------------------------------------------------------------ Bleedwood, announced and not out yet
+page("bleedwood/", "Bleedwood | Co-op folk horror, in development",
+     "Bleedwood is a first-person co-op horror game for one to four players, in development at Blind Dragon Studios. The way back is through.",
+     f"""<section class="open"><img src="../{G}bleedwood-door.webp" alt="A lit doorway stands on a wet forest road, with an antlered figure in front of it" fetchpriority="high"><div><h1>Bleedwood</h1>
+<p>The way back is through. First-person co-op horror for one to four players.</p>
+<div class="acts"><a class="go" href="{DISCORD}">Follow it on Discord</a><a class="more" href="{ITCH}">Follow us on itch.io</a></div><p class="small-print">In development for Windows. This picture is an early scene running in Godot, not finished gameplay.</p></div></section>
+<section class="pad two"><div><h2>Two times, one road</h2><p class="lede">One night the old forest and the modern world folded into each other. Pines stand in the fast lane. A church bell rings under the asphalt. The things people used to leave milk out for are awake, and something has made them hungry.</p></div>
+<div><h2>You are the folklore</h2><p class="lede">Nobody here is human. You are a troll, a redcap, a night-elf or a forest spirit, and every run needs all four. Bring friends, or let the game play the ones who are missing.</p></div></section>
+<section class="pad two"><div><h2>Opening the door is the worst part</h2><p class="lede">Fall early and your friends can still bring you back. Then somebody opens the way home, every shrine breaks, and from that moment the dead stay dead. The lamps you smashed on the way in are still smashed. Run.</p></div>
+<ul class="facts"><li>One to four players, with AI companions in the empty places</li><li>Four creatures, each with a job nobody else can do</li><li>Lamps, doors and roofs that break and stay broken</li><li>Playable with one hand or two</li><li>Bloody, and meant for adults</li></ul></section>
+<section class="pad"><h2>Where it stands</h2><p class="lede">We have only just started, so all of this may change. We will show it as it gets built, on Discord first. It is made with the help of AI tools, and the store page will say which.</p></section>""",
+     G + "bleedwood-share.jpg", cls="page-bleed", up="../",
+     preload="<style>@media(min-width:900px){.page-bleed .open>img{transform:translateX(15%) scale(1.32)}}@media(max-width:899px){.page-bleed .open>img{height:66%;object-position:52% 50%}.page-bleed .open::after{background:linear-gradient(transparent 34%,var(--ground) 62%)}}</style>\n",
+     ld={"@context": "https://schema.org", "@type": "VideoGame", "name": "Bleedwood", "url": SITE + "bleedwood/", "image": SITE + G + "bleedwood-share.jpg", "description": "A first-person co-op horror game for one to four players, in development.", "genre": ["Horror", "Action"], "gamePlatform": "Windows", "author": {"@type": "Organization", "name": "Blind Dragon Studios", "url": SITE}})
+
 # ------------------------------------------------------------------ Vaultsworn
 page("vaultsworn/", "Vaultsworn | One-handed demon-slaying action for Windows", "Nine seals, one blade. Vaultsworn is an action game for Windows that you can play with a single hand.",
      f"""<section class="open"><img src="../{G}vaultsworn-hero.webp" alt="The Slayer before the burning Vault gate" fetchpriority="high"><div><h1>Vaultsworn</h1><p>For a hundred winters the Vault held. Now it is open, and it is your name on the oath.</p>
@@ -231,5 +250,5 @@ for i, g in enumerate(GAMES):
          ld={"@context": "https://schema.org", "@type": "VideoGame", "name": g["name"], "url": f'{SITE}games/{g["id"]}/', "image": SITE + g["img"], "description": g["text"], "author": {"@type": "Organization", "name": "Blind Dragon Studios", "url": SITE}})
 
 # ------------------------------------------------------------------ sitemap
-urls = ["", "ash-bell/", "vaultsworn/", "island-mystery/", "play.html", "games/cerebrum/"] + [f'games/{g["id"]}/' for g in GAMES]
+urls = ["", "ash-bell/", "bleedwood/", "vaultsworn/", "island-mystery/", "play.html", "games/cerebrum/"] + [f'games/{g["id"]}/' for g in GAMES]
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>2026-12-27</lastmod></url>\n" for u in urls) + "</urlset>\n", encoding="utf8", newline="\n")
