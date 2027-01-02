@@ -126,8 +126,8 @@ GAMES = [
 ]
 
 # ------------------------------------------------------------------ home
-page("", "Blind Dragon Studios | The Ash Bell, Vaultsworn, Island Mystery",
-     "An independent game studio from Slovenia. Play The Ash Bell, a free occult western for Windows, Vaultsworn, Island Mystery and ten smaller games.",
+page("", "Blind Dragon Studios | The Ash Bell, Bleedwood, Hell or Low Water",
+     "An independent game studio from Slovenia. Play The Ash Bell, a free occult western, Bleedwood, co-op folk horror for one to four, and a dozen more games.",
      f"""<h1 class="skip">Blind Dragon Studios</h1>
 <section class="open" id="the-ash-bell"><img src="assets/film/opening.webp?v={V}" alt="A rider on a painted horse rears up in the desert at dusk" fetchpriority="high"><video data-src="assets/film/opening.mp4?v={V}" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
 <button class="hush" type="button">Pause the film</button>
@@ -137,8 +137,12 @@ page("", "Blind Dragon Studios | The Ash Bell, Vaultsworn, Island Mystery",
 {films("")}</div></section>
 
 <section class="colt" id="bleedwood"><img style="object-position:54% 50%" src="{G}bleedwood-door.webp" alt="A lit doorway stands on a wet forest road, with an antlered figure in front of it" loading="lazy"><div>
-<h2>Bleedwood</h2><p class="lede">Announcing our next game: first-person co-op horror for one to four players. The way back is through.</p>
-<div class="acts"><a class="go" href="bleedwood/">Watch first gameplay</a><a class="more" href="{DISCORD}">Follow it on Discord</a></div></div></section>
+<h2><img class="logo" src="{G}bleedwood-logo.webp" alt="Bleedwood" width="1000" height="208"></h2><p class="lede">Out now for Windows. Four cursed locals, one warm house, one bad road. Co-op folk horror for one to four players.</p>
+<div class="acts"><a class="go" href="{ITCH}bleedwood">Get it on itch.io</a><a class="more" href="bleedwood/">Watch the trailer</a></div><p class="small-print">Name your own price. For adults: blood, gore and sudden loud noise.</p></div></section>
+
+<section class="colt" id="hell-or-low-water"><img src="{G}hell-or-low-water-street.webp" alt="The main street of Plenty in low golden sun, with brick shops, power lines and mountains behind" loading="lazy"><div>
+<h2><img class="logo" style="width:min(380px,66vw)" src="{G}hell-or-low-water-logo.webp" alt="Hell or Low Water" width="900" height="765"></h2><p class="lede">Our next game: an open-world crime story on a lake that is running dry. Everyone who ever sank something in it wants it back first.</p>
+<div class="acts"><a class="go" href="hell-or-low-water/">See the game</a><a class="more" href="{DISCORD}">Follow it on Discord</a></div><p class="small-print">In development for Windows. Picture taken in the game.</p></div></section>
 
 <section class="pair" aria-label="More of our bigger games">
 <article id="vaultsworn"><img src="{G}vaultsworn-wheat.webp" alt="The Slayer in a field of golden wheat under a red sky" loading="lazy"><div><h2>Vaultsworn</h2><p>Nine seals and one blade. Action you can play with a single hand.</p>
@@ -212,28 +216,50 @@ page("ash-bell/", "The Ash Bell | Free occult western shooter for Windows",
          "softwareVersion": ASH, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Organization", "name": "Blind Dragon Studios", "url": SITE},
          "sameAs": [ITCH + "the-ash-bell", "https://github.com/BMKoscak/the-ash-bell"]})
 
-# ------------------------------------------------------------------ Bleedwood, announced and not out yet
-page("bleedwood/", "Bleedwood | Co-op folk horror, in development",
-     "Bleedwood is a first-person co-op horror game for one to four players, in development at Blind Dragon Studios. The way back is through.",
-     f"""<section class="open"><img src="../{G}bleedwood-door.webp" alt="A lit doorway stands on a wet forest road, with an antlered figure in front of it" fetchpriority="high"><div><h1>Bleedwood</h1>
-<p>The way back is through. First-person co-op horror for one to four players.</p>
-<div class="acts"><a class="go" href="{DISCORD}">Follow it on Discord</a><a class="more" href="{ITCH}">Follow us on itch.io</a></div><p class="small-print">In development for Windows in Godot 4.8. First playable vertical slice running at 1080p.</p></div></section>
+# ------------------------------------------------------------------ Bleedwood, out since December 31, 2026
+page("bleedwood/", "Bleedwood | Co-op folk horror for Windows",
+     "Bleedwood is a first-person survival horror game for one to four players. November 1986, one warm house and one bad road. Out now for Windows, name your own price.",
+     f"""<section class="open"><img src="../{G}bleedwood-door.webp" alt="A lit doorway stands on a wet forest road, with an antlered figure in front of it" fetchpriority="high"><div><h1><img class="logo" src="../{G}bleedwood-logo.webp" alt="Bleedwood" width="1000" height="208"></h1>
+<p>Four cursed locals, one warm house, one bad road. Co-op folk horror for one to four players.</p>
+<div class="acts"><a class="go" href="{ITCH}bleedwood">Get it on itch.io</a><a class="more" href="{DISCORD}">Find a group on Discord</a></div><p class="small-print">Out now for Windows. Name your own price, or pay nothing. For adults: blood, gore, sudden loud noise and flashing lightning.</p></div></section>
 <section class="pad" id="watch"><h2>Watch</h2>
-<div class="films" style="max-width:760px;grid-template-columns:1fr">{film("../", "bleedwood-teaser", "bleedwood-teaser", "First gameplay look", "0:19")}</div></section>
-<section class="pad"><h2>Inside the Bleed</h2><ul class="hands" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))">
-<li><img src="../{G}bleedwood-roothouse.webp" alt="The dark timber interior of the Root-House with a low hearth, candle-lit Map Table, and rain beyond the door" loading="lazy"><h3>The Root-House</h3><p>The hearth is starving. Gather around the candle-lit table, test-fire iron off the rain porch, and unbar the door straight into pitch-black pines.</p></li>
-<li><img src="../{G}bleedwood-blackbough.webp" alt="Pitch-dark Blackbough Highway cut by a cold flashlight beam toward peeling 1986 cars and an open red-neon diner" loading="lazy"><h3>Blackbough Highway</h3><p>One way forward through 1986 asphalt, failing headlights, an enterable roadside diner, and a root-choked overpass tunnel in near-total dark.</p></li>
-<li><img src="../{G}bleedwood-combat.webp" alt="Hollow Walkers armed with rusted iron hooks lunging past the open glowing diner" loading="lazy"><h3>Cold iron and traps</h3><p>Kill your light to hide, or break the silence with rock-salt, iron nails, burning flares, fuel slicks and logging-truck timber.</p></li>
-<li><img src="../{G}bleedwood-eclipse.webp" alt="The barbed-wire Hollow Stag rearing before the Exit 9 Tollbooth Wayback Gate under blood-rust fog" loading="lazy"><h3>Exit 9 Tollbooth</h3><p>Tear the Old Anchor free from the Fault Belfry and hold while the Tollbooth Gate grinds open. No Wayshrines survive the Eclipse.</p></li>
+<div class="films" style="max-width:960px;grid-template-columns:1fr">{film("../", "bleedwood-trailer", "bleedwood-trailer", "The trailer", "2:30")}</div></section>
+<section class="pad two"><div><h2>November 1986</h2><p class="lede">Four locals went out one night in Blackbough County and came back as something else: a troll, a redcap, a night-alf, and an old thing from the forest that hardly remembers having a name. They share a house grown into a dead tree. As long as the hearth burns, whatever is outside stays outside.</p></div>
+<div><h2>The fire is running low</h2><p class="lede">Somebody has to go down the road for more. Search the valley for what the fire needs and try to be home before the way back closes. Three very large things live out there. One hates light. One listens. One waits above you.</p></div></section>
+<section class="pad"><h2>What a night is like</h2><ul class="hands" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))">
+<li><img src="../{G}bleedwood-house.webp" alt="A house grown into the roots of a huge dead tree, lanterns lit, in the rain" loading="lazy"><h3>The house</h3><p>The one warm place in the valley. Plan at the map table, test your gun off the porch, then unbar the door.</p></li>
+<li><img src="../{G}bleedwood-diner.webp" alt="A roadside diner with a red neon sign in a wet, foggy forest at night" loading="lazy"><h3>The road</h3><p>A diner, a church, a drowned tunnel and a lot of dark between them. Glass is loud, so mind where you step.</p></li>
+<li><img src="../{G}bleedwood-map.webp" alt="A worn paper map held open at a crossroads, with a brass compass beside it" loading="lazy"><h3>The map</h3><p>It draws itself as you walk. The compass points the way until something big comes near, and then the needle goes mad.</p></li>
+<li><img src="../{G}bleedwood-walkers.webp" alt="A shotgun fires at hooded figures on a forest road, lantern in the other hand" loading="lazy"><h3>The shotgun</h3><p>It is old. It fouls and it jams, and clearing it takes both hands and a few seconds you may not have.</p></li>
+<li><img src="../{G}bleedwood-bell-ringer.webp" alt="The Bell-Ringer stands before a ruined church, seen over a lantern and a shotgun" loading="lazy"><h3>The lantern</h3><p>It runs on your arm. Crank it or lose it. The cranking makes noise, and the light can be seen from a long way off.</p></li>
+<li><img src="../{G}bleedwood-chess.webp" alt="A carved chess set by candlelight, one dark piece already moved" loading="lazy"><h3>The empty chair</h3><p>There is a chessboard by the fire with nobody on the other side. You can play. Someone will.</p></li>
 </ul></section>
-<section class="pad two"><div><h2>Feed the hearth, push forward</h2><p class="lede">The Root-House fire is going out. Only Old Anchors—cursed 1986 relics fused at the fault line—burn hot enough to keep the woods at bay. Step through the Threshold Door and it seals behind you. The only way back is forward through the diner, the overpass, and the Exit 9 Tollbooth Gate.</p></div>
-<div><h2>You are the folklore</h2><p class="lede">Nobody here is human. You are a troll, a redcap, a night-elf or a forest spirit, and every run needs all four. What hunts you in the dark is worse: the Hollowed are kin who missed the Gate and stayed in the Bleed too long.</p></div></section>
-<section class="pad two"><div><h2>No radar. Real darkness.</h2><p class="lede">There is no minimap or enemy compass. Turn off your light and the woods go pitch black—close enough to slip past the Stag behind a wreck. Fall early and a Wayshrine can still pull you back. Wrench the Old Anchor loose, every shrine shatters, and the dead stay dead.</p></div>
-<ul class="facts"><li>One to four players, with AI companions in the empty places</li><li>Seamless Root-House porch, firing range, Map Table, Forge, and Mirror</li><li>One-way forward runs with persistent Old Anchor lore dispatches</li><li>Playable with one hand or two</li><li>Bloody, and meant for adults</li></ul></section>
-<section class="pad"><h2>Where it stands</h2><p class="lede">The overhauled Blackbough Highway vertical slice runs in Godot 4.8 with full PBR materials, direct Root-House boot, 3D camera-zoom stations, an enterable 1986 diner, dark overpass tunnel, and the Exit 9 Tollbooth Wayback Gate. Next comes deeper bespoke creature sculpting and St. Jude's Hollow. Made with the help of AI tools, and the store page will say which.</p></section>""",
+<section class="pad two"><div><h2>Alone or together</h2><p class="lede">Play with up to three friends online with a room code, or go alone and the game plays the missing three. They carry, shoot, heal and get frightened. Each of the four has a job nobody else can do: the troll breaks things, the redcap stops a charge with a chain, the night-alf draws a circle small creatures won't cross, and the old one's lantern burns what bullets only annoy.</p></div>
+<ul class="facts"><li>One to four players, online or with computer companions</li><li>One-Hand Mode for a mouse or half a gamepad</li><li>Keyboard and mouse, or gamepad</li><li>Lightning can be softened in the settings</li><li>Installer or plain zip, about 1 GB on disk</li></ul></section>
+<section class="pad two"><div><h2>What you need</h2><p class="lede">Windows 10 or 11, 64-bit, and a graphics card that runs DirectX 12. On our i7-6700 with an RTX 3060 Ti it runs at about 60 frames a second at 1920x1080 and drops to the high 40s in the worst storms. We haven't been able to try slower PCs yet. A Linux and Steam Deck build is planned.</p></div>
+<div><h2>Made with AI tools</h2><p class="lede">A very small studio made Bleedwood with a lot of help from generative AI, for code, writing, 3D models, textures, sound, music and voices. The <a href="{ITCH}bleedwood">store page</a> names the tools. Nothing is generated while you play.</p></div></section>""",
      G + "bleedwood-share.jpg", cls="page-bleed", up="../",
      preload="<style>@media(min-width:900px){.page-bleed .open>img{transform:translateX(15%) scale(1.32)}}@media(max-width:899px){.page-bleed .open>img{height:66%;object-position:52% 50%}.page-bleed .open::after{background:linear-gradient(transparent 34%,var(--ground) 62%)}}</style>\n",
-     ld={"@context": "https://schema.org", "@type": "VideoGame", "name": "Bleedwood", "url": SITE + "bleedwood/", "image": SITE + G + "bleedwood-share.jpg", "description": "A first-person co-op horror game for one to four players, in development.", "genre": ["Horror", "Action"], "gamePlatform": "Windows", "author": {"@type": "Organization", "name": "Blind Dragon Studios", "url": SITE}})
+     ld={"@context": "https://schema.org", "@type": "VideoGame", "name": "Bleedwood", "url": SITE + "bleedwood/", "image": SITE + G + "bleedwood-share.jpg", "description": "First-person co-op survival horror for one to four players.", "genre": ["Horror", "Survival"], "gamePlatform": "Windows", "datePublished": "2026-12-31", "sameAs": ITCH + "bleedwood", "author": {"@type": "Organization", "name": "Blind Dragon Studios", "url": SITE}})
+
+# ------------------------------------------------------------------ Hell or Low Water, in development. Every picture but the labeled painting is from the game
+page("hell-or-low-water/", "Hell or Low Water | Open-world crime game, in development",
+     "Hell or Low Water is a single-player open-world crime game for Windows, in development at Blind Dragon Studios. The lake is draining, and everyone who ever sank something in it wants it back first.",
+     f"""<section class="open"><img src="../{G}hell-or-low-water-night.webp" alt="The Spillway Diner and the main street of Plenty at night under sodium street lamps" fetchpriority="high"><div><h1><img class="logo" style="width:min(380px,66vw)" src="../{G}hell-or-low-water-logo.webp" alt="Hell or Low Water" width="900" height="765"></h1>
+<p>The lake is draining, and everyone who ever sank something in it wants it back first.</p>
+<div class="acts"><a class="go" href="{DISCORD}">Follow it on Discord</a><a class="more" href="{ITCH}">Follow us on itch.io</a></div><p class="small-print">An open-world crime game for Windows, in development. No release date yet. Picture taken in the game.</p></div></section>
+<section class="pad two"><div><h2>Eleven years is a long time to hold your breath</h2><p class="lede">Eleven years ago, Tess Navarro helped sink a stolen armored truck in Lake Plenty. She was 25 and the only one caught, and she never gave the others up. Now she's out, the lake is dropping, and the truck is going to show.</p></div>
+<figure><img class="wide" src="../{G}hell-or-low-water-concept.webp" alt="Painting of a woman in a denim jacket on a dry lakebed, looking past a half-buried armored truck to a ruined church" loading="lazy"><figcaption class="small-print">Concept art, made with an image model. Not a picture of the game.</figcaption></figure></section>
+<section class="pad"><h2>Plenty, California</h2><p class="lede" style="margin-bottom:30px">A small town on the eastern side of the Sierra. These three are from the game as it runs today, and all of it is still being worked on.</p><ul class="hands">
+<li><img src="../{G}hell-or-low-water-street.webp" alt="The main street of Plenty in low golden sun" loading="lazy"><h3>The town</h3><p>One main street, a clinic, a diner, and people who remember what you did.</p></li>
+<li><img src="../{G}hell-or-low-water-lakebed.webp" alt="Brick ruins and a stranded boat on a pale dry lakebed, mountains behind" loading="lazy"><h3>The lakebed</h3><p>Old Plenty went under when the lake was filled. As the water drops, it comes back a street at a time.</p></li>
+<li><img src="../{G}hell-or-low-water-pass.webp" alt="A snowy mountain road with a guard rail, high above a forested valley" loading="lazy"><h3>The mountain</h3><p>The pass road climbs until it turns white. Snow stays up there, and so do some people.</p></li>
+</ul></section>
+<section class="pad two"><div><h2>Where it stands</h2><p class="lede">An early version runs. You can walk, drive, swim, climb, ride a zipline, steal a car and get chased for it, and there is a helicopter you can crash. The cars, the guns and the animation still need a lot of work, and the story missions come after that.</p></div>
+<ul class="facts"><li>Single-player, in first or third person</li><li>A main story of four to six hours is planned, in two parts</li><li>The water level and the season change as the story moves</li><li>Made in Godot 4.8 for Windows</li><li>Made with the help of AI tools</li></ul></section>""",
+     G + "hell-or-low-water-share.jpg", cls="page-lake", up="../",
+     preload="<style>.page-lake figure{margin:0}</style>\n",
+     ld={"@context": "https://schema.org", "@type": "VideoGame", "name": "Hell or Low Water", "url": SITE + "hell-or-low-water/", "image": SITE + G + "hell-or-low-water-share.jpg", "description": "A single-player open-world crime game for Windows, in development.", "genre": ["Action", "Adventure"], "gamePlatform": "Windows", "author": {"@type": "Organization", "name": "Blind Dragon Studios", "url": SITE}})
 
 # ------------------------------------------------------------------ Vaultsworn
 page("vaultsworn/", "Vaultsworn | One-handed demon-slaying action for Windows", "Nine seals, one blade. Vaultsworn is an action game for Windows that you can play with a single hand.",
@@ -258,5 +284,6 @@ for i, g in enumerate(GAMES):
          ld={"@context": "https://schema.org", "@type": "VideoGame", "name": g["name"], "url": f'{SITE}games/{g["id"]}/', "image": SITE + g["img"], "description": g["text"], "author": {"@type": "Organization", "name": "Blind Dragon Studios", "url": SITE}})
 
 # ------------------------------------------------------------------ sitemap
-urls = ["", "ash-bell/", "bleedwood/", "vaultsworn/", "island-mystery/", "play.html", "games/cerebrum/"] + [f'games/{g["id"]}/' for g in GAMES]
-(ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>2026-12-27</lastmod></url>\n" for u in urls) + "</urlset>\n", encoding="utf8", newline="\n")
+urls = ["", "ash-bell/", "bleedwood/", "hell-or-low-water/", "vaultsworn/", "island-mystery/", "play.html", "games/cerebrum/"] + [f'games/{g["id"]}/' for g in GAMES]
+NEW = {u: "2027-01-02" for u in ("", "bleedwood/", "hell-or-low-water/")}
+(ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{NEW.get(u, '2026-12-27')}</lastmod></url>\n" for u in urls) + "</urlset>\n", encoding="utf8", newline="\n")
