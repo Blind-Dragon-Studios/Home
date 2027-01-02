@@ -1,0 +1,226 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.090
+This is Bleedwood, a co-op horror game for one to four players.
+
+00:00:05.220 --> 00:00:08.690
+Four days before its release, it was a design document.
+
+00:00:08.820 --> 00:00:13.050
+This is how it was made, what went wrong, and what it would have cost.
+
+00:00:14.200 --> 00:00:15.990
+This is the first hunt.
+
+00:00:16.040 --> 00:00:17.990
+The trees are boxes.
+
+00:00:18.040 --> 00:00:19.790
+The road is flat.
+
+00:00:19.880 --> 00:00:25.110
+But something is already standing in it, and it already knows how to chase you.
+
+00:00:25.320 --> 00:00:28.790
+One person directed, played, and said no.
+
+00:00:28.920 --> 00:00:31.790
+Claude wrote the code, for the Godot engine.
+
+00:00:32.933 --> 00:00:34.603
+The work came in gates.
+
+00:00:34.853 --> 00:00:39.243
+Each one had a brief, a set of tests, and a recording to prove it.
+
+00:00:39.573 --> 00:00:42.843
+Claude worked for about twenty-seven hours:
+
+00:00:42.773 --> 00:00:46.443
+one thousand, seven hundred and fifty-seven model calls, and
+
+00:00:46.373 --> 00:00:49.723
+nearly three thousand, three hundred tool calls.
+
+00:00:49.893 --> 00:00:52.763
+One early stretch was built with Gemini instead.
+
+00:00:53.013 --> 00:00:55.003
+That time was not measured.
+
+00:00:56.166 --> 00:01:01.476
+To reach other programs, Claude used connectors, known as MCPs.
+
+00:01:01.606 --> 00:01:05.036
+ElevenLabs, for voices, sound and music:
+
+00:01:05.006 --> 00:01:07.396
+about a hundred and thirty-five calls.
+
+00:01:07.446 --> 00:01:09.756
+Hyper3D, for models:
+
+00:01:09.726 --> 00:01:11.356
+about ninety-five.
+
+00:01:11.446 --> 00:01:13.596
+Chrome, to fill in the store page:
+
+00:01:13.606 --> 00:01:14.956
+about sixty.
+
+00:01:14.886 --> 00:01:16.876
+And Blender's own connector?
+
+00:01:16.966 --> 00:01:17.876
+Five.
+
+00:01:18.006 --> 00:01:22.236
+The real work in Blender ran as Python scripts, in the background.
+
+00:01:23.400 --> 00:01:29.070
+Forty-one models started in Hyper3D, from a picture or a line of text.
+
+00:01:29.000 --> 00:01:31.630
+Twelve of them took about five minutes.
+
+00:01:31.520 --> 00:01:33.630
+But what comes out is raw:
+
+00:01:33.640 --> 00:01:37.870
+half a million triangles each, far too heavy for a game.
+
+00:01:37.840 --> 00:01:41.470
+So scripts in Blender cut the Bell-Ringer down to forty-two
+
+00:01:41.400 --> 00:01:44.563
+thousand, and gave it forty-one bones.
+
+00:01:44.467 --> 00:01:49.443
+The players, the Stag, the house and the valley never went through a generator.
+
+00:01:49.347 --> 00:01:51.070
+They were built from code.
+
+00:01:52.233 --> 00:01:54.143
+Then, motion capture.
+
+00:01:54.473 --> 00:01:56.703
+Or rather, not quite.
+
+00:01:57.113 --> 00:02:01.423
+Nine reference clips were made with Google Flow, fifty-three seconds in all.
+
+00:02:01.673 --> 00:02:04.063
+No capture software ever ran on them.
+
+00:02:04.233 --> 00:02:07.823
+Claude took thirty-six frames from each, read the timing,
+
+00:02:07.713 --> 00:02:10.503
+and set the poses by hand, in Python.
+
+00:02:10.553 --> 00:02:14.943
+Body trackers expect a person, and the Stag runs on all fours.
+
+00:02:14.833 --> 00:02:18.863
+The animation passes we could time came to about fifty minutes.
+
+00:02:18.793 --> 00:02:22.383
+The finished game has a hundred and ninety-two animations.
+
+00:02:23.533 --> 00:02:26.803
+The game has four hundred and five sound files.
+
+00:02:26.893 --> 00:02:32.643
+Since the first gate, voices, effects and music used fourteen thousand, six hundred
+
+00:02:32.573 --> 00:02:35.243
+and seventy-three ElevenLabs credits.
+
+00:02:35.293 --> 00:02:38.963
+That is about two dollars and thirty cents of a monthly plan.
+
+00:02:40.100 --> 00:02:42.050
+A lot was thrown away.
+
+00:02:42.180 --> 00:02:44.090
+The first valley was rejected.
+
+00:02:44.420 --> 00:02:46.730
+So were the hands, and the menus.
+
+00:02:46.820 --> 00:02:48.330
+All of them were rebuilt.
+
+00:02:48.660 --> 00:02:51.330
+One clean-up script ate most of a door.
+
+00:02:51.380 --> 00:02:54.410
+And the Bell-Ringer looked like white plaster, until
+
+00:02:54.299 --> 00:02:56.810
+it was given dirt, and old blood.
+
+00:02:57.966 --> 00:03:01.396
+So, what would all this cost at API prices?
+
+00:03:01.726 --> 00:03:02.756
+Claude:
+
+00:03:02.766 --> 00:03:05.076
+about three hundred and forty dollars.
+
+00:03:05.006 --> 00:03:07.956
+More than three quarters of that is not writing.
+
+00:03:07.846 --> 00:03:09.236
+It is remembering:
+
+00:03:09.166 --> 00:03:11.956
+storing and re-reading the conversation.
+
+00:03:11.966 --> 00:03:15.236
+Without that cache, it would be nearly two thousand.
+
+00:03:15.166 --> 00:03:16.756
+The forty-one models:
+
+00:03:16.726 --> 00:03:18.436
+sixteen dollars forty.
+
+00:03:18.326 --> 00:03:19.716
+The logged sound:
+
+00:03:19.646 --> 00:03:21.236
+two dollars thirty.
+
+00:03:21.166 --> 00:03:24.356
+Together, about three hundred and sixty dollars.
+
+00:03:24.286 --> 00:03:25.876
+Nobody paid that bill.
+
+00:03:25.806 --> 00:03:27.556
+It ran on subscriptions.
+
+00:03:27.446 --> 00:03:30.436
+And it leaves out Gemini, the Google Flow clips, the
+
+00:03:30.366 --> 00:03:33.236
+earliest sounds, and every human hour.
+
+00:03:34.400 --> 00:03:37.230
+Thirty-one thousand lines of game code.
+
+00:03:37.360 --> 00:03:40.030
+Seventeen tests passed before release.
+
+00:03:40.080 --> 00:03:43.390
+And not one asset downloaded from someone else.
+
+00:03:43.520 --> 00:03:46.230
+Bleedwood is out now, on itch dot io.
+
+00:03:46.560 --> 00:03:47.670
+Bring a light.
